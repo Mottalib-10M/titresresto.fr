@@ -17,8 +17,8 @@ const eur = (x: number, dd = 0) => formatMoney(x, dd, lang);
 const f = K.fourchetteOptimale();
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Method', description, path, lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path }])]} breadcrumbs={[{ label: 'Method' }]}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Titres Resto method: how the simulators calculate</h1>
   <article class="prose prose-slate max-w-none">
-    <h1>Titres Resto method: how the simulators calculate</h1>
     <p>Under the Titres Resto method, every calculation runs in your browser, using rules written from public texts re-read on {d(P.retrieved_at)}: the <Fragment set:html={s('sp', 'service-public.fr guidance on meal vouchers')} />, the site of the <Fragment set:html={s('cntr', 'National Meal Voucher Commission')} />, <Fragment set:html={s('rapport', `Senate report no. ${PPL.rapport}`)} /> and both versions of the bill, the <Fragment set:html={s('texteAN', 'text passed by the National Assembly')} /> and the <Fragment set:html={s('texteCommission', 'Senate committee text')} />. Nothing you type leaves your device.</p>
     <div class="not-prose text-xs font-medium uppercase tracking-wide text-navy-500">Independent site: not a voucher issuer or a public body</div>
     <h2>The order of the rules</h2>

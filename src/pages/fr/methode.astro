@@ -17,8 +17,8 @@ const eur = (x: number, dd = 0) => formatMoney(x, dd, lang);
 const f = K.fourchetteOptimale();
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: 'Méthode', description, path, lang }), breadcrumbSchema([{ name: 'Accueil', path: route('home', lang) }, { name: 'Méthode', path }])]} breadcrumbs={[{ label: 'Méthode' }]}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Méthode de Titres Resto : comment calculent les simulateurs</h1>
   <article class="prose prose-slate max-w-none">
-    <h1>Méthode de Titres Resto : comment calculent les simulateurs</h1>
     <p>Avec la méthode de Titres Resto, tous les calculs se font dans votre navigateur, à partir de règles écrites d'après des textes publics relus le {d(P.retrieved_at)} : la <Fragment set:html={s('sp', 'fiche service-public.fr sur les titres-restaurant')} />, le site de la <Fragment set:html={s('cntr', 'Commission nationale des titres-restaurant')} />, le <Fragment set:html={s('rapport', `rapport du Sénat n° ${PPL.rapport}`)} /> et les deux versions de la proposition de loi, le <Fragment set:html={s('texteAN', 'texte adopté par l\'Assemblée nationale')} /> et le <Fragment set:html={s('texteCommission', 'texte de la commission du Sénat')} />. Rien de ce que vous tapez ne quitte votre appareil.</p>
     <div class="not-prose text-xs font-medium uppercase tracking-wide text-navy-500">Site indépendant : ni émetteur de titres, ni administration</div>
     <h2>L'ordre des règles</h2>

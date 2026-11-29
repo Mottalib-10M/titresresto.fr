@@ -7,8 +7,8 @@ const lang = 'en';
 const description = 'Write to us if a meal voucher figure, limit or date looks misread, or to embed a simulator. We do not manage cards or balances and cannot see any voucher account.';
 ---
 <PageLayout title={`Contact ${SITE_NAMES[lang]}: report an error on the site`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Contact</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>An error in a figure or a case handled badly</h2>
     <p>Tell us the page, what you entered and what you expected, and if possible the text that supports it. We check the source before changing anything.</p>

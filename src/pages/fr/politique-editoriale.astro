@@ -6,8 +6,8 @@ import { displayDate } from '../../lib/format';
 const lang = 'fr';
 ---
 <PageLayout title={`Politique éditoriale de ${SITE_NAMES[lang]} : sources et erreurs`} description="Quels textes utilise Titres Resto, dans quel ordre ils font foi, comment les simulateurs sont testés, à quel rythme ils sont revus et comment une erreur de chiffre est corrigée." lang={lang} noindex={true} breadcrumbs={[{ label: 'Politique éditoriale' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Politique éditoriale</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Politique éditoriale</h1>
     <p>Un plafond mal recopié peut faire perdre de l'argent à un salarié ou des cotisations à une entreprise. Cette page dit d'où vient chaque donnée et ce qui se passe quand nous nous trompons.</p>
     <h2>Responsable</h2><p>{AUTHOR_NAME} répond du contenu et des simulateurs. Contact : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Sources, par ordre</h2>

@@ -28,8 +28,7 @@ const PUBLIC: Record<string, Record<Locale, string>> = { bimpli: { fr: 'Page pou
 const pour = PUBLIC[page.id]?.[lang];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} related={related} sources={sources} breadcrumbs={[{ label: group.label[lang] }, { label: x.nav }]}>
-  <article>
-    <header class="mb-4">
+  <header slot="bandeau" class="mb-0">
       <h1 class="text-[1.7rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
       {pour && <div class="mt-2 inline-block rounded bg-navy-100 px-2 py-0.5 text-sm font-semibold text-navy-800">{pour}</div>}
       <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
@@ -37,6 +36,7 @@ const pour = PUBLIC[page.id]?.[lang];
       {/* Parcours débutant (testeurs du 2026-11-08 : arrivés de Google sur une page de détail, ils ne savaient pas par où commencer). */}
       <p data-chrome class="mt-1 text-sm"><a href={`${route('home', lang)}#simulateur`} class="font-medium text-accent-700 underline">{pour ? (lang === 'fr' ? 'Vous êtes salarié ? Votre mois de titres-restaurant en un écran : le simulateur de l\'accueil →' : 'Are you an employee? Your month of meal vouchers on one screen: the home simulator →') : (lang === 'fr' ? 'Votre mois de titres-restaurant en un écran : le simulateur de l\'accueil →' : 'Your month of meal vouchers on one screen: the home simulator →')}</a></p>
     </header>
+  <article>
     <div data-outil data-chrome class="mb-4"><Tool kind={page.tool} lang={lang} arg={page.toolArg} idPrefix={`p${page.order}`} /></div>
     {/* La date de relecture n'est plus répétée ici : le bloc éditeur et le pied de page la donnent (testeurs du 2026-11-10). */}
     <p class="mb-6 text-sm text-navy-600">{ui.reviewedBy} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>

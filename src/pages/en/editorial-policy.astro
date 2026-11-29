@@ -6,8 +6,8 @@ import { displayDate } from '../../lib/format';
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy of ${SITE_NAMES[lang]}: sources and errors`} description="Which texts Titres Resto uses, in what order they prevail, how the simulators are tested, how often they are reviewed and how an error in a meal voucher figure is corrected." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Editorial policy</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Editorial policy</h1>
     <p>A misquoted limit can cost an employee money or a company contributions. This page says where each figure comes from and what happens when we get it wrong.</p>
     <h2>Responsibility</h2><p>{AUTHOR_NAME} is responsible for the content and the simulators. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Sources, in order</h2>

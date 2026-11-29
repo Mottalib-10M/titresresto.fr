@@ -156,15 +156,16 @@ header nav [class~="bg-white"]:not(nav) :is(a, button, span, svg), #mobile-menu 
 header nav [class~="bg-white"]:not(nav) a:hover, #mobile-menu a:hover, header nav .nav-dropdown-panel a:hover { background: #EDF0F8 !important; }
 header nav img[src^="data:"], header nav img[src$="logo.svg"], header nav img[src$="favicon.svg"] { background: #fff; border-radius: 9px; padding: 3px; }
 .skip-link, a[href="#main-content"], a[href="#main"] { background: #0B1440 !important; color: #fff !important; }
-/* BANDEAU HÉROS PLEINE LARGEUR */
-main header[class^="mb-"] { background-color: #002395; border-image: linear-gradient(#002395 0 0) fill 0 / 0 / 1.25rem 100vmax 0; margin-bottom: 0 !important; padding: .5rem 0 1.5rem; }
-main header[class^="mb-"]:has(~ :is([data-outil], astro-island)) { border-image-outset: 1.25rem 100vmax 7rem; }
-main header[class^="mb-"] :is(h1, p, a, span, time, li, strong, em) { color: #fff !important; }
-main header[class^="mb-"] h1 { letter-spacing: -0.02em; }
-main header[class^="mb-"] a { text-decoration-color: currentColor !important; text-decoration-thickness: 2px; }
-main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)) { background-color: #002395; border-image: linear-gradient(#002395 0 0) fill 0 / 0 / 0 100vmax 7rem; margin-bottom: 0 !important; padding-bottom: 1.5rem; }
-main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)):is(p), main header[class^="mb-"] ~ :not([data-outil], astro-island, style, script):has(~ :is([data-outil], astro-island)) :is(p, label, span, li, strong, a:not([class*="bg-"])) { color: #fff !important; }
-main header[class^="mb-"] ~ :is([data-outil], astro-island):not(:is([data-outil], astro-island) ~ *) :is(.rechner, astro-island > div:first-child), main header[class^="mb-"] ~ [data-outil]:not(:is([data-outil], astro-island) ~ *) > div:first-child { background: #fff !important; border-top: 6px solid #E1000F !important; }
+/* BANDEAU HÉROS : UN seul conteneur peint ([data-bandeau], BaseLayout) pour le fil d'Ariane et le titre (recette
+   « bandeau unique » ; avant : en-tête étiré par border-image et fil d'Ariane sur un ruban blanc au-dessus). Sur une page
+   à simulateur, le même conteneur descend de 7rem derrière le haut de la carte du simulateur. */
+main [data-bandeau] { background-color: #002395; }
+main:has([data-outil]) [data-bandeau] { border-image: linear-gradient(#002395 0 0) fill 0 / 0 / 0 0 7rem; }
+main [data-bandeau] :is(h1, p, a, span, time, li, strong, em, div, label, small, ol) { color: #fff !important; }
+main [data-bandeau] h1 { letter-spacing: -0.02em; }
+main [data-bandeau] a { text-decoration-color: currentColor !important; text-decoration-thickness: 2px; }
+main [data-bandeau] nav[aria-label] a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+main [data-outil] > astro-island > div:first-child { background: #fff !important; border-top: 6px solid #E1000F !important; }
 /* SECTIONS ALTERNÉES */
 main section:nth-of-type(odd):not(:has(h1)) { border-image: linear-gradient(#DEE2F1 0 0) fill 0 / 0 / 0 100vmax; padding-block: 1.75rem; }
 main h1 { color: #002395; }
@@ -189,12 +190,9 @@ footer :is(h2, h3) { color: #fff !important; }
 footer a:hover { color: #fff !important; text-decoration: underline; }
 footer [class~="bg-green-50"] { background: transparent !important; border-color: rgba(255,255,255,.4) !important; }
 /* CORRECTIFS v3 (reprise du 2026-11-25) : contrastes ciblés sur l'élément (§10.4) */
-main header[class^="mb-"] ~ :is([data-outil], astro-island) { position: relative; z-index: 1; }
-main header[class^="mb-"] ~ astro-island > *, main header[class^="mb-"] ~ :not(#x) astro-island > * { position: relative; z-index: 1; }
-main header[class^="mb-"] ~ :not(#x) :is(form, div)[class~="bg-navy-50"] :is(label, p, span) { color: #1F2937 !important; }
+main [data-outil] { position: relative; z-index: 1; }
 main :not(#x) :not(#y) div.flex.h-9.overflow-hidden > div > span { color: #111 !important; background: #fff !important; border-radius: 3px; padding: 0 3px !important; }
-main :is(.text-navy-500, .text-navy-400, caption) { color: #475569 !important; }
-main header[class^="mb-"] :is(div, p, span, label, small, time) { color: #fff !important; }
+main :is(.text-navy-500, .text-navy-400, caption):not([data-bandeau] *) { color: #475569 !important; }
 footer [class~="bg-green-50"] { background: transparent !important; border-color: rgba(255,255,255,.4) !important; }
 main :is(p, li, td, .prose) a { text-underline-offset: 5px !important; }
 .skip-link:not(:focus), a[href="#main-content"]:not(:focus), a[href="#main"]:not(:focus) { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }

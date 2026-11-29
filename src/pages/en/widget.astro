@@ -7,7 +7,7 @@ const lang = 'en';
 const code = `<iframe src="${SITE_URL}/embed/${lang}/simulateur-titres-restaurant/" title="French meal voucher simulator 2026" width="100%" height="900" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="Embed the French meal voucher simulator for free, 2026" description="Embed the 2026 French meal voucher simulator for free with an iframe: employer share, deduction from pay and exemption. Figures update on their own when rules change." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: lang === 'fr' ? 'Accueil' : 'Home', path: route('home', lang) }, { name: 'Widget', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Widget' }]} showAuthor={false}>
-  <header class="mb-6">
+  <header slot="bandeau" class="mb-0">
     <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Embed the simulator</h1>
     <p class="mt-3 text-lg text-navy-700">For works councils, HR departments and associations: copy the code once, and new limits appear on their own.</p>
   </header>

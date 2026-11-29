@@ -7,8 +7,8 @@ const lang = 'fr';
 const description = 'Écrivez-nous si un chiffre, un plafond ou une date sur les titres-restaurant semble mal lu, ou pour intégrer un simulateur. Nous ne gérons ni cartes ni soldes.';
 ---
 <PageLayout title={`Contact de ${SITE_NAMES[lang]} : signaler une erreur`} description={description} lang={lang} noindex={true} jsonLd={[contactPageSchema({ name: 'Contact', description, path: route('contact', lang), lang })]} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <h1 slot="bandeau" class="text-3xl font-bold md:text-4xl">Contact</h1>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>Courriel : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Une erreur dans un chiffre ou un cas mal traité</h2>
     <p>Indiquez la page, ce que vous avez tapé et ce que vous attendiez, et si possible le texte qui le justifie. Nous vérifions à la source avant de changer quoi que ce soit.</p>
