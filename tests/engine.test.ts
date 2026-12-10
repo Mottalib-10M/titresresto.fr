@@ -50,6 +50,9 @@ describe('régime à une date', () => {
   it('2027 sans loi : plus de courses', () => expect(E.regimeA('2027-01-01', false, 'senat').courses).toBe(false));
   it('2028 version Sénat : double plafond, papier fini, pas de dimanche', () => expect(E.regimeA('2028-01-01', true, 'senat')).toMatchObject({ doublePlafond: true, papier: false, dimancheTous: false, validite3ans: false }));
   it('2028 version AN : dimanche et trois ans', () => expect(E.regimeA('2028-01-01', true, 'an')).toMatchObject({ dimancheTous: true, validite3ans: true, doublePlafond: false }));
+  it('2028 texte commun : dimanche, double plafond, pas de trois ans', () => expect(E.regimeA('2028-01-01', true, 'cmp')).toMatchObject({ dimancheTous: true, doublePlafond: true, validite3ans: false, papier: false }));
+  it('2027 texte commun : remises interdites, dimanche inchangé', () => expect(E.regimeA('2027-01-01', true, 'cmp')).toMatchObject({ remisesInterdites: true, dimancheTous: false, courses: true }));
+  it('dimanche en 2028 : libre avec le texte commun', () => expect(E.peutPayer({ ...{ annee: 2028 as const, jour: 'dimanche' as const, travailleCeJour: false, autorise: false, produit: 'repas' as const, montant: 15, adoptee: true }, version: 'cmp' }).ok).toBe(true));
 });
 describe('simulateurs', () => {
   for (const k of TOOL_KINDS) for (const l of ['fr', 'en'] as const) it(`${k} (${l}) rend un résultat propre`, () => {

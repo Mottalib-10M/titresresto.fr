@@ -1,7 +1,7 @@
 {
-  "_lisezmoi": "Tous les paramètres du site vivent ici, jamais en dur dans le code (RECETTE §4). Chaque valeur a été relue sur la source citée le jour de retrieved_at. Plafond d'exonération 2027 : non publié au 13/11/2026, donc absent (null).",
+  "_lisezmoi": "Tous les paramètres du site vivent ici, jamais en dur dans le code (RECETTE §4). Chaque valeur a été relue sur la source citée le jour de retrieved_at. Plafond d'exonération 2027 : non publié au 10/12/2026, donc absent (null).",
   "year": 2026,
-  "retrieved_at": "2026-11-13",
+  "retrieved_at": "2026-12-10",
   "valid_from": "2026-01-01",
   "valid_to": "2026-12-31",
   "exoneration": {
@@ -53,7 +53,16 @@
     "entreeVigueur": "2028-01-01",
     "toutAlimentaire2027": "2027-01-01",
     "interdictionRemises": "2027-01-01",
-    "rapportGouvernementCommissions": "2028-07-01"
+    "rapportGouvernementCommissions": "2028-07-01",
+    "cmp": "2026-12-08",
+    "rapportCMP": 246,
+    "texteCMP": 247,
+    "lectureCMP": "2026-12-14",
+    "amendeCommercant": 15000,
+    "amendeCommercantDes": "2027-03-01",
+    "majorationRestoMin": 20,
+    "majorationRestoMax": 50,
+    "doublePlafondJusquau": "2032-12-31"
   },
   "sources": {
     "sp": {
@@ -82,6 +91,13 @@
       "label": {
         "fr": "Sénat, texte n° 142 (2026-2027) : texte de la commission des affaires sociales du 3 novembre 2026",
         "en": "Senate text no. 142 (2026-2027): the Social Affairs Committee version of 3 November 2026 (in French)"
+      }
+    },
+    "texteCMP": {
+      "url": "https://www.senat.fr/leg/ppl26-247.html",
+      "label": {
+        "fr": "Sénat, texte n° 247 (2026-2027) : texte de la commission mixte paritaire du 8 décembre 2026 (lu le 10 décembre 2026)",
+        "en": "Senate text no. 247 (2026-2027): joint committee text of 8 December 2026 (read 10 December 2026, in French)"
       }
     },
     "rapport": {

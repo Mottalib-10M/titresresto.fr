@@ -1,7 +1,7 @@
 /**
  * Règles des titres-restaurant, en fonctions pures. Chaque nombre vient de params-2026.json.
  * Sources : service-public.fr F21059, code du travail (L. 3262-1 et s., R. 3262-5, R. 3262-8, R. 3262-10),
- * rapport du Sénat n° 141 et textes n° 32 (Assemblée) et n° 142 (commission du Sénat) de la proposition de loi.
+ * rapport du Sénat n° 141 et textes n° 32 (Assemblée), n° 142 (commission du Sénat) et n° 247 (commission mixte paritaire) de la proposition de loi.
  */
 import P from '../../data/params-2026.json';
 
@@ -78,9 +78,11 @@ export const joursEntre = (a: string, b: string) => Math.round((Date.parse(`${b}
 
 export type Jour = 'semaine' | 'samedi' | 'dimanche';
 export type Produit = 'repas' | 'pret' | 'fruits' | 'courses' | 'alcool' | 'nonalim';
-/** « adoptee » : la prolongation 2027 votée (article 4, identique dans les deux versions) ; « an » ou « senat » :
- *  la version du texte appliquée en 2028. Tant que la loi n'est pas promulguée, ce sont des hypothèses. */
-export interface Achat { annee: 2026 | 2027 | 2028; jour: Jour; travailleCeJour: boolean; autorise: boolean; produit: Produit; montant: number; adoptee: boolean; version: 'an' | 'senat' }
+/** « adoptee » : la prolongation 2027 votée (article 4, identique dans toutes les versions) ; « cmp » (texte commun
+ *  n° 247 du 8 décembre 2026), « an » ou « senat » : la version du texte appliquée en 2028. Tant que la loi n'est pas
+ *  promulguée, ce sont des hypothèses. */
+export type Version = 'cmp' | 'an' | 'senat';
+export interface Achat { annee: 2026 | 2027 | 2028; jour: Jour; travailleCeJour: boolean; autorise: boolean; produit: Produit; montant: number; adoptee: boolean; version: Version }
 
 export type Motif = 'ok' | 'dimanche' | 'produit' | 'courses' | 'alcool';
 /** Puis-je payer cet achat en titres-restaurant ? Renvoie le verdict, la part payable et le reste à régler. */
@@ -88,8 +90,9 @@ export function peutPayer(a: Achat) {
   const montant = Math.max(0, a.montant);
   let motif: Motif = 'ok';
   // Jour : du lundi au samedi ; le dimanche ou un jour férié, seulement si l'on travaille ce jour-là et que
-  // l'employeur l'a prévu (R. 3262-8). Version Assemblée, à partir de 2028 : tous les jours (L. 3262-5-2 du texte n° 32).
-  const dimancheLibre = a.annee === 2028 && a.adoptee && a.version === 'an';
+  // l'employeur l'a prévu (R. 3262-8). À partir de 2028, tous les jours : version Assemblée (L. 3262-5-2 du texte n° 32)
+  // et texte commun (L. 3262-4 A du texte n° 247) ; pas dans la version du Sénat.
+  const dimancheLibre = a.annee === 2028 && a.adoptee && a.version !== 'senat';
   if (a.jour === 'dimanche' && !dimancheLibre && !(a.travailleCeJour && a.autorise)) motif = 'dimanche';
   // Produit : repas, plats prêts à manger, fruits et légumes toujours ; courses alimentaires jusqu'au 31/12/2026,
   // puis en 2027 si l'article 4 est voté, puis pérennisées en 2028 dans les deux versions du texte.
@@ -102,16 +105,18 @@ export function peutPayer(a: Achat) {
 }
 
 /** Ce qui s'applique à une date selon la version du texte retenue (hypothèse tant que la loi n'est pas promulguée). */
-export function regimeA(iso: string, adoptee: boolean, version: 'an' | 'senat') {
+export function regimeA(iso: string, adoptee: boolean, version: Version) {
   const annee = Number(iso.slice(0, 4));
   const loi2028 = adoptee && annee >= 2028;
+  // Texte commun n° 247 : dimanche pour tous (art. 1er, L. 3262-4 A), double plafond (art. 1er III), remises interdites
+  // au 1er janvier 2027 (art. 3, 2°) ; ni validité de trois ans ni congés de naissance.
   return {
     courses: annee <= 2026 ? true : adoptee,
-    dimancheTous: loi2028 && version === 'an',
+    dimancheTous: loi2028 && version !== 'senat',
     papier: !loi2028,
     validite3ans: loi2028 && version === 'an',
-    doublePlafond: loi2028 && version === 'senat',
-    remisesInterdites: adoptee && annee >= 2027 && version === 'senat',
+    doublePlafond: loi2028 && version !== 'an',
+    remisesInterdites: adoptee && annee >= 2027 && version !== 'an',
   };
 }
 
@@ -195,7 +200,7 @@ export type Zone = 'meme' | 'limitrophe' | 'autre';
 /** Pourquoi une carte de titres est refusée : la première règle qui bloque, dans l'ordre où la caisse les teste. */
 export function diagnostic(a: { jour: Jour; travailleCeJour: boolean; autorise: boolean; produit: Produit; montant: number; dejaPaye: number; solde: number; zone: Zone; deplacement: boolean }) {
   if (a.zone === 'autre' && !a.deplacement) return { ok: false, motif: 'zone' as const, passe: 0 };
-  const base = peutPayer({ annee: 2026, jour: a.jour, travailleCeJour: a.travailleCeJour, autorise: a.autorise, produit: a.produit, montant: a.montant, adoptee: true, version: 'senat' });
+  const base = peutPayer({ annee: 2026, jour: a.jour, travailleCeJour: a.travailleCeJour, autorise: a.autorise, produit: a.produit, montant: a.montant, adoptee: true, version: 'cmp' });
   if (!base.ok) return { ok: false, motif: base.motif, passe: 0 };
   const c = cumulJour(a.dejaPaye, a.montant);
   if (c.resteDuJour <= 0) return { ok: false, motif: 'plafond' as const, passe: 0 };

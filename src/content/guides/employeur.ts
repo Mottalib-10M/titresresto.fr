@@ -1,5 +1,5 @@
 import { defineGuide } from '../../lib/page-types';
-import { eur, EX, M, PL } from './_f';
+import { eur, EX, M, PL, PPL } from './_f';
 import { coutEmployeur } from '../../lib/engine/tr';
 
 /* Coût employeur : service-public F21059 (50-60 %, 7,32 €, paiement à la livraison) ; rapport du Sénat n° 141 (235 000 employeurs,
@@ -12,7 +12,7 @@ export default defineGuide({
   id: 'employeur', group: 'argent', order: 3,
   tool: 'cout',
   related: ['exoneration', 'reforme', 'home', 'teletravail'],
-  sources: ['sp', 'rapport', 'texteCommission'],
+  sources: ['sp', 'rapport', 'texteCommission', 'texteCMP'],
   fr: {
     slug: 'cout-employeur',
     nav: 'Coût pour l\'employeur', card: 'Pour les employeurs : budget annuel des titres pour une équipe, part exonérée et part soumise aux cotisations',
@@ -24,7 +24,7 @@ export default defineGuide({
     faqs: [
       { q: 'Une petite entreprise peut-elle mettre en place des titres-restaurant ?', a: 'Oui, quelle que soit sa taille, y compris avec un seul salarié. L\'employeur choisit un émetteur, fixe la valeur du titre et sa part entre 50 et 60 %, puis commande chaque mois le nombre de titres correspondant aux jours travaillés. Les titres s\'achètent uniquement auprès d\'une société spécialisée dans leur émission, payée au plus tard à la livraison.' },
       { q: 'Les frais de l\'émetteur sont-ils compris dans le simulateur ?', a: 'Non. Les frais de gestion, de livraison ou de carte varient selon l\'émetteur, le volume et la négociation, et ils ne sont publiés nulle part de façon officielle. Le simulateur calcule seulement la contribution patronale, sa part exonérée et la part retenue sur les salaires. Ajoutez les frais de votre contrat pour obtenir le coût complet.' },
-      { q: 'Les remises des émetteurs aux employeurs vont-elles disparaître ?', a: 'C\'est ce que prévoit le texte de la commission du Sénat : à partir du 1er janvier 2027, un émetteur ne pourrait plus vendre ses titres à l\'employeur en dessous de leur valeur, que ce soit par une remise, un rabais ou une ristourne. La mesure n\'est pas votée. Si elle l\'est, les entreprises qui obtenaient une remise paieront leurs titres à la valeur faciale.' },
+      { q: 'Les remises des émetteurs aux employeurs vont-elles disparaître ?', a: 'C\'est ce que prévoit le texte commun du 8 décembre 2026 (commission mixte paritaire), après celui du Sénat : à partir du 1er janvier 2027, un émetteur ne pourrait plus vendre ses titres à l\'employeur en dessous de leur valeur, que ce soit par une remise, un rabais ou une ristourne. Le texte est soumis au vote des deux chambres le 14 décembre 2026, puis doit être promulgué. Une fois la loi en vigueur, les entreprises qui obtenaient une remise paieront leurs titres à la valeur faciale.' },
     ],
     body: (h) => `<h2>Calculer la part employeur du titre-restaurant</h2>
 <p>Le calcul tient en trois multiplications : nombre de salariés, nombre de titres par mois, nombre de mois servis. On obtient le nombre de titres de l'année, que l'on multiplie par la part patronale d'un titre. La ${h.src('sp', 'fiche service-public.fr')} précise que l'employeur fixe librement la valeur des titres et leur nombre, dans la limite d'un titre par repas compris dans l'horaire de travail. Le tableau compare cinq choix courants pour un salarié qui reçoit dix-neuf titres par mois pendant onze mois.</p>
@@ -32,7 +32,7 @@ ${h.table(['Valeur et taux', 'Part employeur sur un an', 'Dont soumis aux cotisa
 <h2>Pourquoi le taux et la valeur se choisissent ensemble</h2>
 <p>Un taux élevé sur une petite valeur et un taux bas sur une grande valeur peuvent coûter la même chose à l'entreprise tout en laissant au salarié des retenues très différentes. Le choix le plus efficace est celui qui met la part patronale au plus près de ${h.eur(PL, 2)} sans la dépasser : chaque euro versé est alors exonéré. Le ${h.src('rapport', 'rapport du Sénat')} relève une valeur faciale moyenne de ${h.eur(M.valeurFacialeMoyenne2024, 2)} en 2024, nettement sous la zone qui permet d'atteindre le plafond. Le détail des seuils est sur la page du ${h.a('exoneration', 'plafond d\'exonération')}.</p>
 <h2>Ce que la réforme changerait pour les entreprises</h2>
-<p>Le ${h.src('texteCommission', 'texte de la commission du Sénat')} interdit, dès le 1er janvier 2027, toute remise qui ferait payer les titres à l'employeur moins que leur valeur, et oblige les émetteurs à remettre chaque année aux commerçants le détail de leurs frais. Il prévoit aussi le passage au titre uniquement dématérialisé en 2028. Les deux versions du texte sont comparées sur la page de la ${h.a('reforme', 'réforme')}.</p>`,
+<p>Le ${h.src('texteCommission', 'texte de la commission du Sénat')} interdit, dès le 1er janvier 2027, toute remise qui ferait payer les titres à l'employeur moins que leur valeur, et oblige les émetteurs à remettre chaque année aux commerçants le détail de leurs frais. Il prévoit aussi le passage au titre uniquement dématérialisé en 2028. Le texte commun du ${h.day(PPL.cmp)} garde ces mesures ; les versions du texte sont comparées sur la page de la ${h.a('reforme', 'réforme')}.</p>`,
   },
   en: {
     slug: 'employer-cost',
@@ -45,7 +45,7 @@ ${h.table(['Valeur et taux', 'Part employeur sur un an', 'Dont soumis aux cotisa
     faqs: [
       { q: 'Can a small business offer meal vouchers?', a: 'Yes, whatever its size, even with a single employee. The employer chooses an issuer, sets the voucher value and its share between 50 and 60%, then orders each month the number of vouchers matching the days worked. Vouchers can only be bought from a company that specialises in issuing them, paid on delivery at the latest.' },
       { q: 'Are issuer fees included in the simulator?', a: 'No. Management, delivery or card fees vary with the issuer, the volume and the negotiation, and they are not officially published anywhere. The simulator only works out the employer contribution, its exempt part and the share deducted from pay. Add the fees in your contract to get the full cost.' },
-      { q: 'Will issuer discounts to employers disappear?', a: 'That is what the Senate committee text provides: from 1 January 2027, an issuer could no longer sell vouchers to an employer below their value, whether through a discount, a rebate or a refund. The measure has not been passed. If it is, companies that obtained a discount will pay face value for their vouchers.' },
+      { q: 'Will issuer discounts to employers disappear?', a: 'That is what the common text of 8 December 2026 (joint committee) provides, after the Senate text: from 1 January 2027, an issuer could no longer sell vouchers to an employer below their value, whether through a discount, a rebate or a refund. The text goes to a vote in both chambers on 14 December 2026, then has to be enacted. Once the law is in force, companies that obtained a discount will pay face value for their vouchers.' },
     ],
     body: (h) => `<h2>Working out the employer meal voucher contribution</h2>
 <p>The calculation takes three multiplications: employees, vouchers per month, months served. That gives the number of vouchers in the year, multiplied by the employer share of one voucher. The ${h.src('sp', 'service-public.fr guidance')} states that the employer freely sets the voucher value and number, up to one voucher per meal within working hours. The table compares five common choices for an employee receiving nineteen vouchers a month for eleven months.</p>
@@ -53,6 +53,6 @@ ${h.table(['Value and rate', 'Employer share over a year', 'Of which subject to 
 <h2>Why rate and value are chosen together</h2>
 <p>A high rate on a small voucher and a low rate on a large one can cost the company the same while leaving employees with very different deductions. The most efficient choice puts the employer share as close as possible to ${h.eur(PL, 2)} without exceeding it: every euro paid is then exempt. The ${h.src('rapport', 'Senate report')} gives an average face value of ${h.eur(M.valeurFacialeMoyenne2024, 2)} in 2024, well below the range where the cap can be reached. The thresholds are set out on the ${h.a('exoneration', 'exemption cap')} page.</p>
 <h2>What the reform would change for companies</h2>
-<p>The ${h.src('texteCommission', 'Senate committee text')} bans, from 1 January 2027, any discount that would let the employer pay less than the vouchers' value, and requires issuers to give retailers a yearly breakdown of their fees. It also moves to card or app only vouchers in 2028. Both versions of the bill are compared on the ${h.a('reforme', 'reform')} page.</p>`,
+<p>The ${h.src('texteCommission', 'Senate committee text')} bans, from 1 January 2027, any discount that would let the employer pay less than the vouchers' value, and requires issuers to give retailers a yearly breakdown of their fees. It also moves to card or app only vouchers in 2028. The common text of ${h.day(PPL.cmp)} keeps these measures; the versions of the bill are compared on the ${h.a('reforme', 'reform')} page.</p>`,
   },
 });

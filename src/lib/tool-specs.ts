@@ -29,8 +29,8 @@ const VALEUR = (l: Lang, def: number) => ({ id: 'valeur', label: T(l, 'Valeur d\
 const TAUX = (l: Lang, def: number) => ({ id: 'taux', label: T(l, 'Part payée par l\'employeur', 'Share paid by the employer'), def, unit: '%', decimals: 1, max: 100, help: T(l, `La loi demande entre ${TAUX_TXT(l)} pour que cette part soit exonérée, c'est-à-dire sans charges ni impôt.`, `The law asks for ${TAUX_TXT(l)} for this share to be exempt, that is free of charges and tax.`) });
 const TAUX_TXT = (l: Lang) => T(l, `${E.TAUX_MIN} % et ${E.TAUX_MAX} %`, `between ${E.TAUX_MIN}% and ${E.TAUX_MAX}%`);
 const ANNEE = (l: Lang, def: string) => ({ kind: 'select' as const, id: 'annee', label: T(l, 'Année de l\'achat', 'Year of the purchase'), def, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }, { value: '2028', label: '2028' }] });
-const ADOPTEE = (l: Lang) => ({ kind: 'choice' as const, id: 'adoptee', label: T(l, 'Si la loi en discussion est votée', 'If the bill now in Parliament passes'), def: 'oui', options: [{ value: 'oui', label: T(l, 'Votée', 'Passed') }, { value: 'non', label: T(l, 'Rejetée', 'Rejected') }], help: T(l, 'Le Sénat l\'examine le 19 novembre 2026 : rien n\'est encore voté.', 'The Senate debates it on 19 November 2026: nothing has been passed yet.'), when: (v: V) => s(v, 'annee') !== '2026' });
-const VERSION = (l: Lang) => ({ kind: 'choice' as const, id: 'version', label: T(l, 'Version du texte en 2028', 'Version of the bill in 2028'), def: 'senat', options: [{ value: 'senat', label: T(l, 'Sénat', 'Senate') }, { value: 'an', label: T(l, 'Assemblée', 'Assembly') }], help: T(l, 'Assemblée : texte voté le 12 octobre. Sénat : texte de sa commission du 3 novembre.', 'Assembly: text passed on 12 October. Senate: its committee text of 3 November.'), when: (v: V) => s(v, 'annee') === '2028' && s(v, 'adoptee') !== 'non' });
+const ADOPTEE = (l: Lang) => ({ kind: 'choice' as const, id: 'adoptee', label: T(l, 'Si la loi en discussion est votée', 'If the bill now in Parliament passes'), def: 'oui', options: [{ value: 'oui', label: T(l, 'Votée', 'Passed') }, { value: 'non', label: T(l, 'Rejetée', 'Rejected') }], help: T(l, `Texte commun du ${day(P.ppl.cmp, l)}, voté par les deux chambres le ${day(P.ppl.lectureCMP, l)} : la loi n'est pas encore promulguée.`, `Common text of ${day(P.ppl.cmp, l)}, put to both chambers on ${day(P.ppl.lectureCMP, l)}: the law is not enacted yet.`), when: (v: V) => s(v, 'annee') !== '2026' });
+const VERSION = (l: Lang) => ({ kind: 'choice' as const, id: 'version', label: T(l, 'Version du texte en 2028', 'Version of the bill in 2028'), def: 'cmp', options: [{ value: 'cmp', label: T(l, 'Texte commun', 'Common text') }, { value: 'senat', label: T(l, 'Sénat', 'Senate') }, { value: 'an', label: T(l, 'Députés', 'Assembly') }], help: T(l, 'Texte commun : accord des deux chambres du 8 décembre. Députés : texte voté par l\'Assemblée le 12 octobre. Sénat : texte voté le 19 novembre.', 'Common text: agreement of both chambers on 8 December. Assembly: text passed on 12 October. Senate: text passed on 19 November.'), when: (v: V) => s(v, 'annee') === '2028' && s(v, 'adoptee') !== 'non' });
 
 const motifTxt = (m: E.Motif, l: Lang) => ({
   ok: '',
@@ -51,7 +51,7 @@ const produitOpts = (l: Lang) => [
 const jourOpts = (l: Lang) => [{ value: 'semaine', label: T(l, 'Lun-ven', 'Mon-Fri') }, { value: 'samedi', label: T(l, 'Samedi', 'Saturday') }, { value: 'dimanche', label: T(l, 'Dimanche ou férié', 'Sun. or holiday') }];
 
 function achat(v: V): E.Achat {
-  return { annee: Number(s(v, 'annee') || 2026) as 2026 | 2027 | 2028, jour: (s(v, 'jour') || 'semaine') as E.Jour, travailleCeJour: s(v, 'travaille') === 'oui', autorise: s(v, 'autorise') === 'oui', produit: (s(v, 'produit') || 'repas') as E.Produit, montant: n(v, 'montant'), adoptee: s(v, 'adoptee') !== 'non', version: (s(v, 'version') || 'senat') as 'an' | 'senat' };
+  return { annee: Number(s(v, 'annee') || 2026) as 2026 | 2027 | 2028, jour: (s(v, 'jour') || 'semaine') as E.Jour, travailleCeJour: s(v, 'travaille') === 'oui', autorise: s(v, 'autorise') === 'oui', produit: (s(v, 'produit') || 'repas') as E.Produit, montant: n(v, 'montant'), adoptee: s(v, 'adoptee') !== 'non', version: (s(v, 'version') || 'cmp') as E.Version };
 }
 
 export const SPECS: Record<string, (l: Lang, a?: Args) => ToolSpec> = {
@@ -150,7 +150,7 @@ export const SPECS: Record<string, (l: Lang, a?: Args) => ToolSpec> = {
         value: r.ok ? T(l, 'Oui', 'Yes') : T(l, 'Non', 'No'),
         hyp: r.ok ? T(l, `Dans la limite de ${eur(E.PLAFOND_JOUR, l)} pour la journée.`, `Up to ${eur(E.PLAFOND_JOUR, l)} for the day.`) : motifTxt('dimanche', l),
         sub: s(v, 'annee') === '2028' && s(v, 'adoptee') !== 'non'
-          ? (s(v, 'version') === 'an' ? T(l, 'Version Assemblée : tous les jours, pour tous les salariés.', 'Assembly version: every day, for every employee.') : T(l, 'Version Sénat : la règle actuelle reste en place.', 'Senate version: the current rule stays.'))
+          ? (s(v, 'version') !== 'senat' ? T(l, `${s(v, 'version') === 'an' ? 'Version Assemblée' : 'Texte commun'} : tous les jours, pour tous les salariés.`, `${s(v, 'version') === 'an' ? 'Assembly version' : 'Common text'}: every day, for every employee.`) : T(l, 'Version Sénat : la règle actuelle reste en place.', 'Senate version: the current rule stays.'))
           : T(l, 'Règle actuelle : article R. 3262-8 du code du travail.', 'Current rule: article R. 3262-8 of the Labour Code.'),
         rows: [
           [T(l, 'Travail ce jour-là', 'Working that day'), s(v, 'travaille') === 'oui' ? T(l, 'oui', 'yes') : T(l, 'non', 'no')],
@@ -210,16 +210,16 @@ export const SPECS: Record<string, (l: Lang, a?: Args) => ToolSpec> = {
     inputs: [
       { kind: 'select', id: 'date', label: T(l, 'Date', 'Date'), def: String(A(a, 'date', '2027-01-01')), options: [{ value: '2026-12-01', label: T(l, 'Décembre 2026', 'December 2026') }, { value: '2027-01-01', label: T(l, 'Janvier 2027', 'January 2027') }, { value: '2028-01-01', label: T(l, 'Janvier 2028', 'January 2028') }] },
       { kind: 'choice', id: 'adoptee', label: T(l, 'Si la loi est', 'If the bill is'), def: 'oui', options: [{ value: 'oui', label: T(l, 'Votée', 'Passed') }, { value: 'non', label: T(l, 'Rejetée', 'Rejected') }] },
-      { kind: 'choice', id: 'version', label: T(l, 'Version retenue', 'Version kept'), def: 'senat', options: [{ value: 'senat', label: T(l, 'Sénat', 'Senate') }, { value: 'an', label: T(l, 'Assemblée', 'Assembly') }], when: (v) => s(v, 'adoptee') === 'oui' },
+      { kind: 'choice', id: 'version', label: T(l, 'Version retenue', 'Version kept'), def: 'cmp', options: [{ value: 'cmp', label: T(l, 'Texte commun', 'Common text') }, { value: 'senat', label: T(l, 'Sénat', 'Senate') }, { value: 'an', label: T(l, 'Députés', 'Assembly') }], when: (v) => s(v, 'adoptee') === 'oui' },
     ],
     run: (v) => {
-      const r = E.regimeA(s(v, 'date'), s(v, 'adoptee') === 'oui', s(v, 'version') === 'an' ? 'an' : 'senat');
+      const r = E.regimeA(s(v, 'date'), s(v, 'adoptee') === 'oui', (['an', 'senat'].includes(s(v, 'version')) ? s(v, 'version') : 'cmp') as E.Version);
       const o = (b: boolean) => (b ? T(l, 'oui', 'yes') : T(l, 'non', 'no'));
       return {
         label: T(l, 'Courses alimentaires en titres', 'Groceries with vouchers'),
         value: r.courses ? T(l, 'Permises', 'Allowed') : T(l, 'Interdites', 'Not allowed'),
         hyp: T(l, `Au ${day(s(v, 'date'), l)}, ${s(v, 'adoptee') === 'oui' ? T(l, 'si la loi est votée', 'if the bill passes') : T(l, 'si la loi est rejetée', 'if the bill fails')}.`, `On ${day(s(v, 'date'), l)}, ${s(v, 'adoptee') === 'oui' ? 'if the bill passes' : 'if the bill fails'}.`),
-        sub: T(l, 'Hypothèse : le texte n\'est pas promulgué au 23 novembre 2026.', 'Assumption: the bill is not law as of 23 November 2026.'),
+        sub: T(l, `Hypothèse : le texte n'est pas promulgué au ${day(P.retrieved_at, l)}.`, `Assumption: the bill is not law as of ${day(P.retrieved_at, l)}.`),
         rows: [
           [T(l, 'Dimanche pour tous', 'Sundays for everyone'), o(r.dimancheTous)],
           [T(l, 'Titres papier', 'Paper vouchers'), r.papier ? T(l, 'encore émis', 'still issued') : T(l, 'fin', 'ended')],
