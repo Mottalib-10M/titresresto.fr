@@ -29,7 +29,7 @@ const VALEUR = (l: Lang, def: number) => ({ id: 'valeur', label: T(l, 'Valeur d\
 const TAUX = (l: Lang, def: number) => ({ id: 'taux', label: T(l, 'Part payée par l\'employeur', 'Share paid by the employer'), def, unit: '%', decimals: 1, max: 100, help: T(l, `La loi demande entre ${TAUX_TXT(l)} pour que cette part soit exonérée, c'est-à-dire sans charges ni impôt.`, `The law asks for ${TAUX_TXT(l)} for this share to be exempt, that is free of charges and tax.`) });
 const TAUX_TXT = (l: Lang) => T(l, `${E.TAUX_MIN} % et ${E.TAUX_MAX} %`, `between ${E.TAUX_MIN}% and ${E.TAUX_MAX}%`);
 const ANNEE = (l: Lang, def: string) => ({ kind: 'select' as const, id: 'annee', label: T(l, 'Année de l\'achat', 'Year of the purchase'), def, options: [{ value: '2026', label: '2026' }, { value: '2027', label: '2027' }, { value: '2028', label: '2028' }] });
-const ADOPTEE = (l: Lang) => ({ kind: 'choice' as const, id: 'adoptee', label: T(l, 'Si la loi en discussion est votée', 'If the bill now in Parliament passes'), def: 'oui', options: [{ value: 'oui', label: T(l, 'Votée', 'Passed') }, { value: 'non', label: T(l, 'Rejetée', 'Rejected') }], help: T(l, `Texte commun du ${day(P.ppl.cmp, l)}, voté par les deux chambres le ${day(P.ppl.lectureCMP, l)} : la loi n'est pas encore promulguée.`, `Common text of ${day(P.ppl.cmp, l)}, put to both chambers on ${day(P.ppl.lectureCMP, l)}: the law is not enacted yet.`), when: (v: V) => s(v, 'annee') !== '2026' });
+const ADOPTEE = (l: Lang) => ({ kind: 'choice' as const, id: 'adoptee', label: T(l, 'Si la loi adoptée le 14 décembre 2026 est', 'If the law passed on 14 December 2026 is'), def: 'oui', options: [{ value: 'oui', label: T(l, 'Promulguée', 'Enacted') }, { value: 'non', label: T(l, 'Non publiée', 'Not published') }], help: T(l, `Texte commun du ${day(P.ppl.cmp, l)}, adopté définitivement le ${day(P.ppl.adoptionDefinitive, l)} : la loi n'est pas encore promulguée au ${day(P.ppl.relu, l)}.`, `Common text of ${day(P.ppl.cmp, l)}, given final approval on ${day(P.ppl.adoptionDefinitive, l)}: the law is not enacted yet as of ${day(P.ppl.relu, l)}.`), when: (v: V) => s(v, 'annee') !== '2026' });
 const VERSION = (l: Lang) => ({ kind: 'choice' as const, id: 'version', label: T(l, 'Version du texte en 2028', 'Version of the bill in 2028'), def: 'cmp', options: [{ value: 'cmp', label: T(l, 'Texte commun', 'Common text') }, { value: 'senat', label: T(l, 'Sénat', 'Senate') }, { value: 'an', label: T(l, 'Députés', 'Assembly') }], help: T(l, 'Texte commun : accord des deux chambres du 8 décembre. Députés : texte voté par l\'Assemblée le 12 octobre. Sénat : texte voté le 19 novembre.', 'Common text: agreement of both chambers on 8 December. Assembly: text passed on 12 October. Senate: text passed on 19 November.'), when: (v: V) => s(v, 'annee') === '2028' && s(v, 'adoptee') !== 'non' });
 
 const motifTxt = (m: E.Motif, l: Lang) => ({
@@ -37,7 +37,7 @@ const motifTxt = (m: E.Motif, l: Lang) => ({
   dimanche: T(l, 'Le dimanche et les jours fériés, les titres ne servent qu\'aux salariés qui travaillent ce jour-là, si l\'employeur l\'a prévu.', 'On Sundays and public holidays, vouchers only work for staff who are working that day, if the employer allows it.'),
   produit: T(l, 'Un achat non alimentaire ne se paie jamais en titres-restaurant.', 'A non-food purchase can never be paid with meal vouchers.'),
   alcool: T(l, 'L\'alcool reste exclu, même quand les courses sont permises.', 'Alcohol stays excluded, even when groceries are allowed.'),
-  courses: T(l, 'Sans le vote de la loi, les courses à cuisiner ne passent plus à partir du 1er janvier 2027 : seuls restent les repas, les plats prêts à manger et les fruits et légumes.', 'Without the bill, groceries to cook stop being accepted from 1 January 2027: only meals, ready-to-eat food and fruit and vegetables remain.'),
+  courses: T(l, 'Sans loi publiée, les courses à cuisiner ne passent plus à partir du 1er janvier 2027 : seuls restent les repas, les plats prêts à manger et les fruits et légumes.', 'Without the law being published, groceries to cook stop being accepted from 1 January 2027: only meals, ready-to-eat food and fruit and vegetables remain.'),
 }[m]);
 
 const produitOpts = (l: Lang) => [
@@ -173,7 +173,7 @@ export const SPECS: Record<string, (l: Lang, a?: Args) => ToolSpec> = {
         label: T(l, 'Ce produit en titres-restaurant', 'This product with meal vouchers'),
         value: r.ok ? T(l, 'Accepté', 'Accepted') : T(l, 'Refusé', 'Refused'),
         hyp: r.ok ? T(l, `Sur un panier de ${eur(n(v, 'montant'), l)} : ${eur(r.payable, l)} en titres au plus ce jour-là.`, `On a ${eur(n(v, 'montant'), l)} basket: at most ${eur(r.payable, l)} in vouchers that day.`) : motifTxt(r.motif, l),
-        sub: s(v, 'annee') === '2026' ? T(l, 'Tout produit alimentaire est permis jusqu\'au 31 décembre 2026.', 'Any food product is allowed until 31 December 2026.') : s(v, 'adoptee') === 'non' ? T(l, 'Hypothèse : la loi n\'est pas votée.', 'Assumption: the bill does not pass.') : T(l, 'Hypothèse : la loi est votée telle que les deux chambres l\'ont écrite.', 'Assumption: the bill passes as both chambers wrote it.'),
+        sub: s(v, 'annee') === '2026' ? T(l, 'Tout produit alimentaire est permis jusqu\'au 31 décembre 2026.', 'Any food product is allowed until 31 December 2026.') : s(v, 'adoptee') === 'non' ? T(l, 'Hypothèse : la loi n\'est pas publiée.', 'Assumption: the law is not published.') : T(l, 'Hypothèse : la loi est promulguée telle que le Parlement l\'a adoptée le 14 décembre 2026.', 'Assumption: the law is enacted as Parliament passed it on 14 December 2026.'),
         rows: [
           [T(l, 'En titres', 'With vouchers'), eur(r.payable, l)],
           [T(l, 'Autrement', 'Another way'), eur(r.reste, l)],
@@ -209,7 +209,7 @@ export const SPECS: Record<string, (l: Lang, a?: Args) => ToolSpec> = {
     exemple: true,
     inputs: [
       { kind: 'select', id: 'date', label: T(l, 'Date', 'Date'), def: String(A(a, 'date', '2027-01-01')), options: [{ value: '2026-12-01', label: T(l, 'Décembre 2026', 'December 2026') }, { value: '2027-01-01', label: T(l, 'Janvier 2027', 'January 2027') }, { value: '2028-01-01', label: T(l, 'Janvier 2028', 'January 2028') }] },
-      { kind: 'choice', id: 'adoptee', label: T(l, 'Si la loi est', 'If the bill is'), def: 'oui', options: [{ value: 'oui', label: T(l, 'Votée', 'Passed') }, { value: 'non', label: T(l, 'Rejetée', 'Rejected') }] },
+      { kind: 'choice', id: 'adoptee', label: T(l, 'Si la loi est', 'If the law is'), def: 'oui', options: [{ value: 'oui', label: T(l, 'Promulguée', 'Enacted') }, { value: 'non', label: T(l, 'Non publiée', 'Not published') }] },
       { kind: 'choice', id: 'version', label: T(l, 'Version retenue', 'Version kept'), def: 'cmp', options: [{ value: 'cmp', label: T(l, 'Texte commun', 'Common text') }, { value: 'senat', label: T(l, 'Sénat', 'Senate') }, { value: 'an', label: T(l, 'Députés', 'Assembly') }], when: (v) => s(v, 'adoptee') === 'oui' },
     ],
     run: (v) => {
@@ -218,8 +218,8 @@ export const SPECS: Record<string, (l: Lang, a?: Args) => ToolSpec> = {
       return {
         label: T(l, 'Courses alimentaires en titres', 'Groceries with vouchers'),
         value: r.courses ? T(l, 'Permises', 'Allowed') : T(l, 'Interdites', 'Not allowed'),
-        hyp: T(l, `Au ${day(s(v, 'date'), l)}, ${s(v, 'adoptee') === 'oui' ? T(l, 'si la loi est votée', 'if the bill passes') : T(l, 'si la loi est rejetée', 'if the bill fails')}.`, `On ${day(s(v, 'date'), l)}, ${s(v, 'adoptee') === 'oui' ? 'if the bill passes' : 'if the bill fails'}.`),
-        sub: T(l, `Hypothèse : le texte n'est pas promulgué au ${day(P.retrieved_at, l)}.`, `Assumption: the bill is not law as of ${day(P.retrieved_at, l)}.`),
+        hyp: T(l, `Au ${day(s(v, 'date'), l)}, ${s(v, 'adoptee') === 'oui' ? T(l, 'si la loi est promulguée', 'if the law is enacted') : T(l, 'si la loi n\'est pas publiée', 'if the law is not published')}.`, `On ${day(s(v, 'date'), l)}, ${s(v, 'adoptee') === 'oui' ? 'if the law is enacted' : 'if the law is not published'}.`),
+        sub: T(l, `Adopté définitivement le ${day(P.ppl.adoptionDefinitive, l)}, pas encore promulgué au ${day(P.ppl.relu, l)}.`, `Given final approval on ${day(P.ppl.adoptionDefinitive, l)}, not yet enacted as of ${day(P.ppl.relu, l)}.`),
         rows: [
           [T(l, 'Dimanche pour tous', 'Sundays for everyone'), o(r.dimancheTous)],
           [T(l, 'Titres papier', 'Paper vouchers'), r.papier ? T(l, 'encore émis', 'still issued') : T(l, 'fin', 'ended')],

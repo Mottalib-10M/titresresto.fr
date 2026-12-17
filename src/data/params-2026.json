@@ -58,6 +58,10 @@
     "rapportCMP": 246,
     "texteCMP": 247,
     "lectureCMP": "2026-12-14",
+    "voteSenatCMP": "344",
+    "adoptionDefinitive": "2026-12-14",
+    "texteDefinitif": 405,
+    "relu": "2026-12-17",
     "amendeCommercant": 15000,
     "amendeCommercantDes": "2027-03-01",
     "majorationRestoMin": 20,
@@ -98,6 +102,20 @@
       "label": {
         "fr": "Sénat, texte n° 247 (2026-2027) : texte de la commission mixte paritaire du 8 décembre 2026 (lu le 10 décembre 2026)",
         "en": "Senate text no. 247 (2026-2027): joint committee text of 8 December 2026 (read 10 December 2026, in French)"
+      }
+    },
+    "petiteLoi": {
+      "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17t0405_texte-adopte-seance",
+      "label": {
+        "fr": "Assemblée nationale, texte adopté n° 405 : proposition de loi adoptée définitivement le 14 décembre 2026 (lu le 17 décembre 2026)",
+        "en": "National Assembly, adopted text no. 405: the bill given final approval on 14 December 2026 (read 17 December 2026, in French)"
+      }
+    },
+    "scrutinSenatCMP": {
+      "url": "https://www.senat.fr/scrutin-public/2026/scr2026-261.html",
+      "label": {
+        "fr": "Sénat, scrutin n° 261 du 14 décembre 2026 sur le texte de la commission mixte paritaire : 344 voix pour, 0 contre",
+        "en": "Senate, vote no. 261 of 14 December 2026 on the joint committee text: 344 for, 0 against (in French)"
       }
     },
     "rapport": {
